@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FRZX AI</title>
+<style>
+  body {
+    background-color: #0b0b0b;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  /* Menu titik tiga */
+  .menu {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+  }
+
+  .menu button {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: white;
+    cursor: pointer;
+  }
+
+  .dropdown {
+    display: none;
+    position: absolute;
+    top: 35px;
+    left: 0;
+    background-color: #1a1a1a;
+    border-radius: 8px;
+    min-width: 140px;
+    z-index: 10;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .dropdown a, .vip-link {
+    color: white;
+    padding: 8px;
+    text-decoration: none;
+    display: block;
+    font-size: 12px;
+  }
+
+  .dropdown a:hover, .vip-link:hover {
+    background-color: #333;
+  }
+
+  /* Efek warna berganti */
+  .vip-link {
+    font-weight: bold;
+    animation: colorChange 2s linear infinite;
+  }
+
+  @keyframes colorChange {
+    0% { color: red; }
+    16% { color: orange; }
+    33% { color: yellow; }
+    50% { color: green; }
+    66% { color: blue; }
+    83% { color: indigo; }
+    100% { color: violet; }
+  }
+
+  .profile {
+    margin-top: 10px;
+    text-align: center;
+  }
+
+  .profile-card {
+    background-color: #1a1a1a;
+    border-radius: 12px;
+    padding: 10px;
+    display: inline-block;
+  }
+
+  .profile-card img {
+    border-radius: 10px;
+    width: 220px;
+  }
+
+  .by-fatur {
+    font-weight: bold;
+    font-size: 14px;
+    animation: colorChange 2s linear infinite, glow 2s ease-in-out infinite alternate;
+    text-shadow: 0 0 8px #fff, 0 0 12px #ff00de, 0 0 20px #00bfff;
+  }
+
+  @keyframes glow {
+    from { text-shadow: 0 0 5px #fff, 0 0 10px #ff00de; }
+    to { text-shadow: 0 0 20px #00bfff, 0 0 30px #ff00de; }
+  }
+
+  .chat {
+    width: 90%;
+    max-width: 500px;
+    overflow-y: auto;
+    flex: 1;
+    margin-top: 15px;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 80px;
+  }
+
+  /* Animasi muncul dari atas ke bawah */
+  @keyframes fadeInDown {
+    0% { opacity: 0; transform: translateY(-20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  .bubble {
+    padding: 10px 15px;
+    border-radius: 15px;
+    margin: 8px 0;
+    max-width: 80%;
+    position: relative;
+    opacity: 0;
+    transform: translateY(-10px);
+    animation: fadeInDown 2s ease forwards;
+  }
+
+  .user {
+    background-color: #007bff;
+    align-self: flex-end;
+  }
+
+  .ai {
+    background-color: #333;
+    align-self: flex-start;
+  }
+
+  .typing {
+    font-size: 13px;
+    color: #888;
+    font-style: italic;
+    margin-left: 10px;
+    opacity: 0;
+    animation: fadeIn 0.5s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .chat-box {
+    width: 90%;
+    max-width: 500px;
+    margin-bottom: 20px;
+    position: fixed;
+    bottom: 10px;
+  }
+
+  .input-area {
+    display: flex;
+    background-color: #1a1a1a;
+    border-radius: 30px;
+    padding: 10px;
+    align-items: center;
+  }
+
+  .input-area input {
+    flex: 1;
+    background: none;
+    border: none;
+    color: white;
+    outline: none;
+    padding-left: 10px;
+  }
+
+  .input-area button {
+    background-color: #00bfff;
+    border: none;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+  }
+
+  .time {
+    font-size: 10px;
+    color: #ccc;
+    display: block;
+    text-align: right;
+    margin-top: 5px;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Menu titik tiga -->
+  <div class="menu">
+    <button id="menuBtn">⋮</button>
+    <div class="dropdown" id="dropdown">
+      <a href="https://t.me/Fzx_ai" target="_blank">Beri Saran</a>
+      <span class="vip-link" id="vipBtn">Tamu VIP</span>
+    </div>
+  </div>
+
+  <!-- Profil -->
+  <div class="profile">
+    <div class="profile-card">
+      <img src="https://i.ibb.co/sVt3b8F/yourimage.jpg" alt="profile">
+      <div>
+        <h3>FRZX 🤖</h3>
+        <p>exp : 2029 - 12 - 30</p>
+        <p class="by-fatur">by: Fatur</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chat -->
+  <div class="chat" id="chat"></div>
+
+  <!-- Input -->
+  <div class="chat-box">
+    <div class="input-area">
+      <input type="text" id="userInput" placeholder="ketuk untuk mengetik...">
+      <button onclick="sendMessage()">+</button>
+    </div>
+  </div>
+
+<script>
+  // Menu dropdown
+  const menuBtn = document.getElementById("menuBtn");
+  const dropdown = document.getElementById("dropdown");
+
+  menuBtn.addEventListener("click", () => {
+    dropdown.style.display = dropdown.style.display === "flex" ? "none" : "flex";
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!menuBtn.contains(e.target) && !dropdown.contains(e.target)) {
+      dropdown.style.display = "none";
+    }
+  });
+
+  // VIP Code System
+  const vipBtn = document.getElementById("vipBtn");
+  vipBtn.addEventListener("click", () => {
+    const kode = prompt("Masukkan kode VIP:");
+    if (!kode) return;
+    const kodeBenar = "mie ayam";
+    if (kode === kodeBenar) {
+      alert("✅ Kode benar! Selamat datang di menu VIP.");
+      window.location.href = "https://t.me/Fzx_ai";
+    } else {
+      const konfirmasi = confirm("❌ Kode salah!\nIngin meminta kode ke admin?");
+      if (konfirmasi) {
+        window.location.href = "https://t.me/Fzx_ai_vip";
+      }
+    }
+  });
+
+  // Chat AI system
+  const chatBox = document.getElementById("chat");
+  const userInput = document.getElementById("userInput");
+
+  function sendMessage() {
+    const message = userInput.value.trim();
+    if (message === "") return;
+
+    addMessage(message, "user");
+    userInput.value = "";
+
+    // Tambah efek "FRZX AI sedang mengetik..."
+    const typing = document.createElement("div");
+    typing.classList.add("typing");
+    typing.innerText = "FRZX AI sedang mengetik...";
+    chatBox.appendChild(typing);
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    // Setelah 2 detik, hapus efek mengetik & tampilkan pesan AI dengan animasi
+    setTimeout(() => {
+      typing.remove();
+      const aiResponse = generateAIResponse(message);
+      addMessage(aiResponse, "ai");
+    }, 2000);
+  }
+
+  function addMessage(text, sender) {
+    const bubble = document.createElement("div");
+    bubble.classList.add("bubble", sender);
+    bubble.innerHTML = `${text}<span class="time">${new Date().toLocaleTimeString()}</span>`;
+    chatBox.appendChild(bubble);
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  // AI dummy response
+  function generateAIResponse(input) {
+    input = input.toLowerCase();
+    if (input.includes("halo")) return "Hai! Ada yang bisa aku bantu?";
+    if (input.includes("nama")) return "Namaku FRZX, dibuat oleh Fatur 🤖";
+    if (input.includes("kabar")) return "Aku baik, kamu gimana?";
+    if (input.includes("siapa fatur")) return "Fatur itu kreator aku 🔥";
+    return "Hmm... aku belum paham maksudmu 😅";
+  }
+</script>
+
+</body>
+</html>
